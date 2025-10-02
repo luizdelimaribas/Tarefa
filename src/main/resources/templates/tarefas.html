@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <title>Gerenciar Tarefas</title>
+  <style>
+    table { border-collapse: collapse; width: 100%; }
+    table, th, td { border: 1px solid #ccc; }
+    th, td { padding: 8px; text-align: left; }
+    .actions a { margin-right: 8px; }
+  </style>
+</head>
+<body>
+  <h2>Minhas Tarefas</h2>
+
+  <!-- Tabela com as tarefas -->
+  <table>
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Descrição</th>
+        <th>Tipo</th>
+        <th>Completado</th>
+        <th>Ações</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr th:each="t : ${listaTarefas}">
+        <td th:text="${t.id}">1</td>
+        <td th:text="${t.descricao}">Descrição exemplo</td>
+        <td th:text="${t.tipo}">NORMAL</td>
+        <td th:text="${t.completado}">false</td>
+        <td class="actions">
+          <a th:href="@{/tarefas/deletar/{id}(id=${t.id})}">Deletar</a>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <hr/>
+
+  <h2>Criar Tarefa</h2>
+  <form th:action="@{/tarefas}" th:object="${tarefa}" method="post">
+    <label for="descricao">Descrição</label>
+    <input id="descricao" type="text" th:field="*{descricao}" placeholder="Ex: Estudar Java" required />
+
+    <label>Tipo de tarefa</label>
+    <div class="radios">
+      <label><input type="radio" th:field="*{tipo}" value="DIARIA" /> Diária</label>
+      <label><input type="radio" th:field="*{tipo}" value="SEMANAL" /> Semanal</label>
+      <label><input type="radio" th:field="*{tipo}" value="NORMAL" /> Normal</label>
+    </div>
+
+    <!-- Completado escondido -->
+    <input type="hidden" th:field="*{completado}" value="false" />
+
+    <div style="margin-top:12px">
+      <button type="submit">Criar tarefa</button>
+    </div>
+  </form>
+
+</body>
+</html>
